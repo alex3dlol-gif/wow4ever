@@ -141,3 +141,10 @@ if (rd && PD.raid) {
   if (d > 0) rd.textContent = `${d} ${PD.days}`; else rd.closest('.raid').hidden = true;
 }
 }
+{
+const PD = JSON.parse(document.getElementById('pd')?.textContent || '{}');
+document.querySelectorAll('.gaw-left').forEach(el => {
+  const d = Math.ceil((new Date(el.dataset.end) - Date.now()) / 864e5);
+  el.textContent = d > 0 ? `${d} ${PD.t?.days || 'days'}` : '—';
+});
+}
